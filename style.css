@@ -1,0 +1,93 @@
+/* Paper, one ink, one hand. The hand is for the name and short notes; everything longer is set in Alegreya. */
+:root{
+  --paper:#f8f0dc;--ink:#3b4766;
+  --gut:max(5vw,20px);--gap:clamp(84px,10vw,168px);
+  --hand:"La Belle Aurore","Segoe Script",cursive;
+  --cut:polygon(.3% .5%,34% 0,71% .6%,99.8% .1%,100% 47%,99.6% 99.6%,58% 99.1%,22% 100%,0 99.4%,.4% 52%);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font:400 clamp(19px,1.4vw,23px)/1.5 Alegreya,Georgia,serif}
+h1,h2,p,figure{margin:0;font-weight:400}
+p,figcaption{text-wrap:pretty}
+img,video,svg{display:block}
+img,video{width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+.tall{display:none}
+video,#sky{clip-path:var(--cut)}
+h1,h2,.hand,#hours{font-family:var(--hand)}
+.hand{font-size:clamp(30px,2.75vw,46px);line-height:1.22}
+h2,.hand{text-wrap:balance}
+
+header{display:flex;justify-content:space-between;padding:14px var(--gut) 0}
+header a{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none}
+header a:hover span,header a:last-child:hover{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+.brand svg{width:40px;height:28px;overflow:visible;stroke:var(--ink);stroke-width:1.1;stroke-linejoin:round}
+
+/* First screen: the whole inn is in view, so its width follows the window height. */
+.open{display:grid;grid-template-columns:1fr auto;column-gap:3vw;padding-left:var(--gut)}
+h1{grid-column:2;font-size:min(16vw,27svh);line-height:.96;letter-spacing:-.015em}
+.lead{max-width:12em;font-size:clamp(21px,1.75vw,30px);line-height:1.35;padding-top:.3em}
+#sky{grid-column:2;grid-row:2/4;position:relative;aspect-ratio:16/9;width:clamp(58vw,calc((100svh - 27svh - 84px)*1.7778),80vw)}
+#sky picture{position:absolute;inset:0;opacity:0;transition:opacity 1.4s}
+#sky picture.on{opacity:1}
+#sky img{width:100%;height:100%;object-fit:cover}
+
+#hours{align-self:end;margin:0 0 10px;border:0;padding:0;font-size:clamp(29px,2.4vw,40px);line-height:1}
+#hours legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#hours label{position:relative;display:block;width:max-content}
+#hours input{position:absolute;opacity:0}
+#hours span{display:flex;align-items:center;min-height:1.65em;padding-right:.4em;cursor:pointer;opacity:.72}
+#hours label:hover span,#hours input:checked+span{opacity:1}
+#hours input:focus-visible+span{outline:2px solid var(--ink)}
+#hours label::after{content:"";position:absolute;left:-4px;right:-4px;bottom:.08em;height:.3em;opacity:0;background:0/100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M1 7C22 2 48 10 66 5S92 4 99 7C80 6 70 10 52 9S20 5 1 7z' fill='%233b4766'/%3E%3C/svg%3E")}
+#hours label:has(:checked)::after{opacity:1}
+
+.lake{padding-top:var(--gap)}
+.lake .hand{padding:.6em var(--gut) 0;text-align:right}
+.rel{position:relative}
+.play{position:absolute;right:14px;bottom:14px;width:48px;height:48px;padding:12px;border:0;background:none;color:#fff;cursor:pointer}
+.play:focus-visible{outline-color:#fff;outline-offset:-4px}
+.play svg{fill:currentColor}
+.play .b,.still .play .a{display:none}
+.still .play .b{display:block}
+
+.rooms{display:grid;gap:var(--gap);padding-top:var(--gap)}
+.rooms figure{display:grid;grid-template-columns:62vw 1fr;gap:3vw;align-items:end;padding-right:var(--gut)}
+.rooms figure:first-child{grid-template-columns:1fr 62vw;padding:0 0 0 var(--gut)}
+.rooms figure:first-child video{grid-column:2;grid-row:1}
+.rooms figcaption{padding-bottom:.2em}
+
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:0 3vw;padding:var(--gap) var(--gut) 0}
+.cases .hand{padding-top:.4em}
+.cases p{grid-column:1/-1;padding-top:.7em}
+
+footer{display:grid;grid-template-columns:1fr 1fr;gap:24px 3vw;padding:var(--gap) var(--gut) clamp(56px,6vw,100px)}
+h2{font-size:clamp(46px,5.4vw,92px);line-height:1.05}
+footer div{max-width:33em}
+footer p+p{margin-top:1em}
+.mail{display:inline-block;padding:.3em 0;font-size:1.35em;text-decoration-thickness:1px;text-underline-offset:.22em}
+
+@media(max-width:820px){
+  :root{--gap:76px}
+  .wide{display:none}
+  .tall{display:block}
+  .open{display:block;padding:0}
+  h1{font-size:24.6vw;padding:22px 0 0 var(--gut)}
+  .lead{max-width:none;padding:2px var(--gut) 20px;font-size:21px;line-height:1.3;text-wrap:balance}
+  #sky{width:100%;aspect-ratio:2/3}
+  .open{display:flex;flex-direction:column}
+  #hours{order:2;align-self:stretch;display:flex;justify-content:space-between;margin:8px var(--gut) 0;font-size:32px}
+  .lake .hand{text-align:left}
+  .rooms figure,.rooms figure:first-child{display:block;padding:0}
+  .rooms video{width:auto;max-width:calc(100% - var(--gut))}
+  .rooms figure:first-child video{margin-left:var(--gut)}
+  .rooms figcaption{padding:.5em var(--gut) 0}
+  .cases{grid-template-columns:minmax(0,1fr);row-gap:44px}
+  .cases p{padding-top:0;margin-top:-22px}
+  footer{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#sky picture{transition:none}}
+/* Keep last: the font shorthand above resets ligatures. */
+body{font-variant-ligatures:no-discretionary-ligatures}

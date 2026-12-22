@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Folded Tide</title>
+<meta name="description" content="Folded Tide is the independent studio of Han Zheng, making Lumenveil, a stylized fantasy game.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f8f0dc">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500&family=La+Belle+Aurore&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="boat" viewBox="0 0 48 34">
+    <path d="M24 2 34 19H24z" fill="#cfdae3"/><path d="M24 2 14 19H24z" fill="#fff"/>
+    <path d="M2 14 14 19 24 19 24 32 11 32z" fill="#f7fafb"/><path d="M46 14 34 19 24 19 24 32 37 32z" fill="#a9bccb"/>
+    <path d="M14 19 24 32 34 19z" fill="#e3ebf0"/>
+  </symbol>
+</svg>
+
+<header>
+  <a class="brand" href="#top" aria-label="Folded Tide, top of page">
+    <svg viewBox="0 0 48 34" aria-hidden="true"><use href="#boat"/></svg>
+    <span>Folded Tide</span>
+  </a>
+  <a href="mailto:han@foldedtide.com">Contact</a>
+</header>
+
+<main id="top">
+<section class="open">
+  <h1>Lumenveil</h1>
+  <p class="lead">A fantasy game about students of magic and the world they share.</p>
+  <fieldset id="hours"><legend>Time of day</legend>
+    <label><input type="radio" name="t" value="day"><span>Day</span></label>
+    <label><input type="radio" name="t" value="evening"><span>Evening</span></label>
+    <label><input type="radio" name="t" value="night" checked><span>Night</span></label>
+  </fieldset>
+  <div id="sky">
+    <picture class=on data-t="night"><source media="(max-width:820px)" srcset="media/inn-night-m.webp" width="1080" height="1620"><img src="media/inn-night.webp" width="2560" height="1440" alt="A stone lane leads to the lit archway of a tall, crooked inn built around an old blue ship."></picture>
+    <picture data-t="evening"><source media="(max-width:820px)" srcset="media/inn-evening-m.webp" width="1080" height="1620"><img src="media/inn-evening.webp" width="2560" height="1440" alt=""></picture>
+    <picture data-t="day"><source media="(max-width:820px)" srcset="media/inn-day-m.webp" width="1080" height="1620"><img src="media/inn-day.webp" width="2560" height="1440" alt=""></picture>
+  </div>
+</section>
+
+<section class="lake">
+  <div class="rel">
+    <video class="wide" src="media/lake.mp4" poster="media/lake.webp" width="1920" height="1080" muted loop playsinline preload="none" aria-label="A wide lake at dusk with a castle on the far shore and a small blue boat on the pier."></video>
+    <video class="tall" src="media/lake-m.mp4" poster="media/lake-m.webp" width="1080" height="1350" muted loop playsinline preload="none" aria-label="A wide lake at dusk with a castle on the far shore and a small blue boat on the pier."></video>
+    <button class="play" type="button" aria-label="Pause motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/><path class="b" d="M8 4.5 19 12 8 19.5z"/></svg></button>
+  </div>
+  <p class="hand">Term hasn’t started yet. The academy is across the lake.</p>
+</section>
+
+<section class="rooms">
+  <figure>
+    <video class="wide" src="media/fire.mp4" poster="media/hearth.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="An empty armchair in front of a stone hearth with a fire burning."></video>
+    <video class="tall" src="media/fire-m.mp4" poster="media/hearth-m.webp" width="1080" height="1350" muted loop playsinline preload="none" aria-label="An empty armchair in front of a stone hearth with a fire burning."></video>
+    <figcaption class="hand">The inn is open. There’s a chair by the fire. Someone you know may already be there.</figcaption>
+  </figure>
+  <figure>
+    <video class="wide" src="media/fish.mp4" poster="media/bunks.webp" width="1600" height="900" muted loop playsinline preload="none" aria-label="A teal fish and an orange fish leap out of a woven blue rug beside two curtained bunks."></video>
+    <video class="tall" src="media/fish-m.mp4" poster="media/bunks-m.webp" width="1080" height="1350" muted loop playsinline preload="none" aria-label="A teal fish and an orange fish leap out of a woven blue rug beside two curtained bunks."></video>
+    <figcaption class="hand">The fish belong to the rug, most of the time.</figcaption>
+  </figure>
+</section>
+
+<section class="cases">
+  <figure>
+    <video src="media/student.mp4" poster="media/student.webp" width="1080" height="608" muted loop playsinline preload="none" aria-label="A blue suitcase rolls in, brakes, hops round and leans as if waiting."></video>
+    <figcaption class="hand">One is in a hurry.</figcaption>
+  </figure>
+  <figure>
+    <video src="media/regular.mp4" poster="media/regular.webp" width="1080" height="608" muted loop playsinline preload="none" aria-label="A worn red suitcase slumps in an armchair, stirs, then drops to the floor."></video>
+    <figcaption class="hand">One would rather not get up.</figcaption>
+  </figure>
+  <p>Animation studies for a short film set at the inn.</p>
+</section>
+</main>
+
+<footer>
+  <h2>Made by one person</h2>
+  <div>
+    <p>I set the direction and decide what stays. AI agents write the Blender scripts and build the scenes in Unity. Most of the work is in telling them why something is wrong.</p>
+    <p>In development in Unity.</p>
+    <p>Han Zheng, Folded Tide<br><a class="mail" href="mailto:han@foldedtide.com">han@foldedtide.com</a></p>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
